@@ -45,20 +45,21 @@ export default function HomePage() {
     >
       Edit
     </button>
-   <button
-  onClick={async () => {
-    try {
-      await deleteArticle(localStorage.getItem('accessToken'), a.id);
-      alert('Article deleted!');
-      location.reload();
-    } catch (err:any) {
-      alert(err.message);
-    }
-  }}
-  className="bg-red-500 text-white px-2 rounded"
->
-  Delete
-</button>
+  <button
+          className="bg-red-500 text-white px-2 rounded"
+          onClick={async () => {
+            try {
+              await deleteArticle(a.id); // juste l'id
+              alert('Article deleted!');
+              // Mise à jour du state pour éviter reload complet
+              setArticles(prev => prev.filter(article => article.id !== a.id));
+            } catch (err: any) {
+              alert(err.message);
+            }
+          }}
+        >
+          Delete
+        </button>
 
               </div>
             )}

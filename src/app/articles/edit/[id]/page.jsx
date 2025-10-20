@@ -14,16 +14,19 @@ export default function EditArticlePage() {
     getArticleById(id, token).then(setArticle).catch(() => alert('Error loading article'));
   }, [id]);
 
-  const handleUpdate = async (data) => {
-    const token = localStorage.getItem('accessToken');
-    try {
-      await updateArticle(token, id, data);
-      alert('Article updated successfully!');
-      router.push('/');
-    } catch (err) {
+const handleUpdate = async (data) => {
+  try {
+    await updateArticle(id, data); // ne passe pas le token ici
+    alert('Article updated successfully!');
+    router.push('/');
+  } catch (err) {
+    if (err instanceof Error) {
+      alert(err.message);
+    } else {
       alert('Error updating article');
     }
-  };
+  }
+};
 
   return (
     <div className="p-4">
